@@ -1,0 +1,52 @@
+services:
+  # postgres:
+  #   image: postgres:17
+  #   container_name: vortex-solution-db-postgres
+  #   volumes:
+  #     - vortex-solution-postgres-data:/var/lib/postgresql/data
+  #   environment:
+  #     POSTGRES_PASSWORD: "RpiXBGjVWoR4Z5o9N3XoFv_J4hcn-NKC"
+  #     POSTGRES_USER: "vortex-solution"
+  #     POSTGRES_DB: "vortex-solution"
+  #   ports:
+  #     - "127.0.0:10100:5432"
+  #   restart: always
+  #   networks:
+  #     - vortex-solution_network
+
+  # backend:
+  #   build:
+  #     context: .
+  #     dockerfile: ./vortex-solution-rest-api/Dockerfile
+  #   container_name: vortex-solution-rest-api
+  #   ports:
+  #     - "127.0.0:10010:80"
+  #   env_file:
+  #     - ./vortex-solution-rest-api/.env
+  #   volumes:
+  #     - ./media:/app/media
+  #   restart: always
+  #   networks:
+  #     - vortex-solution_network
+
+  # Build: docker compose build --build-arg c=development frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: ./vortex-solution-frontend/Dockerfile
+      args:
+        c: production
+    container_name: vortex-solution-frontend
+    ports:
+      - "127.0.0.1:10001:80"
+    restart: always
+    networks:
+      - vortex-solution_network
+
+volumes:
+  vortex-solution-postgres-data:
+    driver: local
+
+networks:
+  vortex-solution_network:
+    driver: bridge
